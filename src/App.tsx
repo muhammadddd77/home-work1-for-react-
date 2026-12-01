@@ -13,6 +13,7 @@ const BigPages = lazy(() => import("./components/pages/BigPages"));
 const BigCatalogs = lazy(() => import("./components/project/catalogs/BigCatalogs"))
 const CatalogInfo = lazy(() => import("./components/project/catalogs/CatalogInfo"),)
 const AdminPanel = lazy(() => import("./components/pages/AdminPanel"));
+const Products = lazy(() => import("./components/pages/Products"));
 
 const router = createBrowserRouter([
   {
@@ -63,6 +64,14 @@ const router = createBrowserRouter([
           </Auth>
         ),
       },
+      {
+        path: "products",
+        element: (
+          <Auth>
+            <Products />
+          </Auth>
+        ),
+      },
     ],
   },
   {
@@ -84,7 +93,7 @@ const App = () => {
     <Suspense fallback={<Loading />}>
       <RouterProvider router={router} />
     </Suspense>
-  );
-};
+  )
+}
 
-export default App;
+export default App

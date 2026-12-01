@@ -18,7 +18,7 @@ const role = localStorage.getItem("role");
           />
         </Link>
 
-        <nav className="hidden items-center gap-8 md:flex">
+        <nav className="hidden items-center gap-9 md:flex">
           <Link
             to="/"
             className="text-base font-medium text-[#172B4D] transition hover:text-blue-500"
@@ -52,6 +52,13 @@ const role = localStorage.getItem("role");
             className="text-base font-medium text-[#172B4D] transition hover:text-blue-500"
           >
             Catalogs
+          </Link>
+
+          <Link
+            to="/products"
+            className="text-base font-medium text-[#172B4D] transition hover:text-blue-500"
+          >
+            Products
           </Link>
 
           {role === "admin" && (
