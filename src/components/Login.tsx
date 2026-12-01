@@ -14,17 +14,19 @@ const Login = () => {
   const navigate = useNavigate();
 
   async function LoginFn(obj: LoginData) {
-    try {
-      const { data } = await axios.post(api + "/auth/login", obj);
+  try {
+    const { data } = await axios.post(api + "/auth/login", obj);
 
-      if (data.token) {
-        saveToken(data.token);
-        navigate("/");
-      }
-    } catch (error) {
-      console.error(error);
+    if (data.token) {
+      saveToken(data.token);
+      localStorage.setItem("role", data.user.role);
+
+      navigate(data.user.role === "admin" ? "/admin" : "/");
     }
+  } catch (error) {
+    console.log(error);
   }
+}
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();

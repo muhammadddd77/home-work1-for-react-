@@ -10,12 +10,9 @@ const Login = lazy(() => import("./components/Login"));
 const Auth = lazy(() => import("./components/pages/Auth"));
 const NotFound = lazy(() => import("./components/NotFound"));
 const BigPages = lazy(() => import("./components/pages/BigPages"));
-const BigCatalogs = lazy(
-  () => import("./components/project/catalogs/BigCatalogs"),
-);
-const CatalogInfo = lazy(
-  () => import("./components/project/catalogs/CatalogInfo"),
-);
+const BigCatalogs = lazy(() => import("./components/project/catalogs/BigCatalogs"))
+const CatalogInfo = lazy(() => import("./components/project/catalogs/CatalogInfo"),)
+const AdminPanel = lazy(() => import("./components/pages/AdminPanel"));
 
 const router = createBrowserRouter([
   {
@@ -57,6 +54,14 @@ const router = createBrowserRouter([
       {
         path: "catalogs/:id",
         element: <CatalogInfo />,
+      },
+      {
+        path: "admin",
+        element: (
+          <Auth>
+            <AdminPanel />
+          </Auth>
+        ),
       },
     ],
   },
