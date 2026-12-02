@@ -1,19 +1,15 @@
-import { lazy, Suspense } from "react";
-import { createBrowserRouter, RouterProvider } from "react-router-dom";
-import Loading from "./components/Loading";
+import { lazy, Suspense } from "react"
+import { createBrowserRouter } from "react-router"
+import { RouterProvider } from "react-router/dom"
 
-const Layout = lazy(() => import("./components/Layout"));
-const BigHome = lazy(() => import("./components/project/home/BigHome"));
-const BigAbout = lazy(() => import("./components/project/about/BigAbout"));
-const BigServices = lazy(() => import("./components/services/BigServices"));
-const Login = lazy(() => import("./components/Login"));
-const Auth = lazy(() => import("./components/pages/Auth"));
-const NotFound = lazy(() => import("./components/NotFound"));
-const BigPages = lazy(() => import("./components/pages/BigPages"));
-const BigCatalogs = lazy(() => import("./components/project/catalogs/BigCatalogs"))
-const CatalogInfo = lazy(() => import("./components/project/catalogs/CatalogInfo"),)
-const AdminPanel = lazy(() => import("./components/pages/AdminPanel"));
-const Products = lazy(() => import("./components/pages/Products"));
+const Layout = lazy(() => import("./components/pages/Layout"))
+const Home = lazy(() => import("./components/pages/Home"))
+const Login = lazy(() => import("./components/pages/Login"))
+const Auth = lazy(() => import("./components/pages/Auth"))
+const Catalogs = lazy(() => import("./components/pages/Catalogs"))
+const Products = lazy(() => import("./components/pages/Products"))
+const Users = lazy(() => import("./components/pages/Users"))
+const UserById = lazy(() => import("./components/pages/UserById"))
 
 const router = createBrowserRouter([
   {
@@ -22,75 +18,40 @@ const router = createBrowserRouter([
     children: [
       {
         index: true,
-        element: <BigHome />,
+        element: <Home />,
       },
       {
-        path: "about",
-        element: (
-          <Auth>
-            <BigAbout />
-          </Auth>
-        ),
-      },
-      {
-        path: "services",
-        element: (
-          <Auth>
-            <BigServices />
-          </Auth>
-        ),
-      },
-      {
-        path: "pages",
-        element: (
-          <Auth>
-            <BigPages />
-          </Auth>
-        ),
+        path: "login",
+        element: <Login />,
       },
       {
         path: "catalogs",
-        element: <BigCatalogs />,
+        element: <Catalogs />,
       },
       {
-        path: "catalogs/:id",
-        element: <CatalogInfo />,
-      },
-      {
-        path: "admin",
-        element: (
-          <Auth>
-            <AdminPanel />
-          </Auth>
-        ),
-      },
-      {
-        path: "products",
-        element: (
-          <Auth>
-            <Products />
-          </Auth>
-        ),
+        element: <Auth />,
+        children: [
+          {
+            path: "products",
+            element: <Products />,
+          },
+          {
+            path: "users",
+            element: <Users />,
+          },
+          {
+            path: "users/:id",
+            element: <UserById />,
+          },
+        ],
       },
     ],
   },
-  {
-    path: "/login",
-    element: <Login />,
-  },
-  {
-    path: "*",
-    element: (
-      <Auth>
-        <NotFound />
-      </Auth>
-    ),
-  },
-]);
+])
 
-const App = () => {
+function App() {
   return (
-    <Suspense fallback={<Loading />}>
+    <Suspense fallback={<h1>Loading...</h1>}>
       <RouterProvider router={router} />
     </Suspense>
   )

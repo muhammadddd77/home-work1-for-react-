@@ -1,110 +1,123 @@
-import { useEffect, useState } from "react";
-import axios from "axios";
+import axios from "axios"
+import { useEffect, useState } from "react"
 
-const api = "https://test-swagger-2ph6.onrender.com/products";
+const productApi = "https://test-swagger-2ph6.onrender.com/products"
+const catalogApi = "https://test-swagger-2ph6.onrender.com/catalogs"
 
 type Product = {
   id: number;
-  catalogId: number;
   name: string;
-  price: number;
-  unit: string;
-  currency: string;
-  inStock: boolean;
-  discount: boolean;
   image: string;
-};
+}
+
+type Catalog = {
+  id: number;
+  name: string;
+}
 
 const Products = () => {
-  const [products, setProducts] = useState<Product[]>([]);
-  const [dataTotalPage, setDataTotalPage] = useState(1);
-  const [dataLimit, setDataLimit] = useState(8);
-  const [dataPage, setDataPage] = useState(1);
+  const [data, setData] = useState<Product[]>([])
+  const [catalog, setCatalog] = useState<Catalog[]>([])
 
-  async function getProducts() {
-    try {
-      const response = await axios.get(
-        api + "?page=" + dataPage + "&limit=" + dataLimit,
-        {
-          headers: {
-            Authorization: "Bearer " + localStorage.getItem("access_token"),
-          },
-        }
-      );
+  const [catalogId, setCatalogId] = useState("")
 
-      setProducts(response.data.data);
-      setDataTotalPage(response.data.totalPages);
-    } catch (error) {
-      console.log(error);
+  const [dataTotalPage, setDataTotalPage] = useState(1)
+  const [dataLimit, setDataLimit] = useState(5)
+  const [dataPage, setDataPage] = useState(1)
+
+  const [search, setSearch] = useState("")
+
+  async function GetProducts() {
+    let url =
+      productApi + `?page=${dataPage}&limit=${dataLimit}&search=${search}`;
+
+    if (catalogId) {
+      url += `&catalogId=${catalogId}`;
+    }
+
+    const { data } = await axios.get(url, {
+      headers: {
+        Authorization: "Bearer " + localStorage.getItem("access_token"),
+      },
+    });
+
+    setData(data.data);
+    setDataTotalPage(data.totalPages);
+
+    if (dataPage > data.totalPages) {
+      setDataPage(data.totalPages);
     }
   }
 
+  async function GetCatalog() {
+    const { data } = await axios.get(catalogApi)
+    setCatalog(data)
+  }
+
   useEffect(() => {
-    getProducts();
-  }, [dataPage, dataLimit]);
+    GetProducts();
+  }, [dataPage, dataLimit, search, catalogId]);
+
+  useEffect(() => {
+    GetCatalog()
+  }, []);
 
   return (
-    <main className="min-h-screen bg-gray-50 px-5 py-16">
-      <div className="mx-auto max-w-[1200px]">
-        <h1 className="mb-3 text-center text-4xl font-bold text-[#172B4D]">
-          Our Products
-        </h1>
+    <div className="p-5">
+      <h1 className="text-2xl font-bold mb-5">Products</h1>
 
-        <p className="mb-12 text-center text-gray-500">
-          Explore our products
-        </p>
+      <div className="flex flex-wrap gap-3 mb-5">
+        <input className="border border-gray-300 px-4 py-2 rounded-lg outline-none" type="text" placeholder="Search..." value={search} onChange={(e) => {
+            setSearch(e.target.value);
+            setDataPage(1);
+          }}
+        />
 
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {products.map((e) => (
-            <div key={e.id} className="rounded-xl border border-gray-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
-              <img src={e.image} alt={e.name} className="mb-4 h-48 w-full rounded-lg object-cover" />
+        <select className="border border-gray-300 px-4 py-2 rounded-lg" value={catalogId} onChange={(e) => {
+            setCatalogId(e.target.value);
+            setDataPage(1);
+          }}
+        >
+          <option value="">All Catalogs</option>
 
-              <h2 className="text-lg font-bold text-[#172B4D]">
+          {catalog.map((e) => {
+            return (
+              <option key={e.id} value={e.id}>
                 {e.name}
-              </h2>
+              </option>
+            );
+          })}
+        </select>
+      </div>
 
-              <p className="mt-3 text-xl font-bold text-[#347EFF]">
-                {e.price} {e.currency}
-              </p>
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        {data.map((e) => {
+          return (
+            <div key={e.id} className="border border-gray-200 p-5 rounded-xl flex flex-col gap-3">
+              <h2 className="text-gray-500">ID: {e.id}</h2>
+              <h1 className="text-2xl font-bold">{e.name}</h1>
+              {e.image && (<img className="w-full h-48 object-contain" src={e.image} alt={e.name} />)}
+            </div>)})}
+      </div>
 
-              <p className="mt-2 text-sm text-gray-400">
-                Unit: {e.unit}
-              </p>
+      <div className="flex flex-wrap items-center gap-5 mt-7">
+        <select className="border border-gray-300 px-3 py-2 rounded-lg" value={dataLimit} onChange={(e) => {
+           setDataLimit(+e.target.value)
+           setDataPage(1)}}>
+          <option value="5">5</option>
+          <option value="10">10</option>
+          <option value="20">20</option>
+          <option value="50">50</option>
+        </select>
 
-              <p className="mt-2 text-sm text-gray-500">
-                {e.inStock ? "In Stock" : "Out of Stock"}
-              </p>
-
-              {e.discount && (
-                <p className="mt-2 text-sm font-semibold text-red-500">
-                  Discount
-                </p>
-              )}
-            </div>
-          ))}
-        </div>
-
-        <div className="mt-10 flex flex-wrap items-center justify-center gap-5">
-
-          <div>
-            <select value={dataLimit} onChange={(e) => { setDataLimit(Number(e.target.value)); setDataPage(1);}} className="rounded-lg border border-gray-300 px-4 py-2">
-              <option value="5">5</option>
-              <option value="10">10</option>
-              <option value="20">20</option>
-              <option value="50">50</option>
-            </select>
-          </div>
-
-          <div className="flex gap-2">
-            {Array.from({ length: dataTotalPage }, (_, i) => i + 1).map((e) => (
-              <button key={e} onClick={() => setDataPage(e)} className={`rounded-xl border px-4 py-2 ${
-                  dataPage === e ? "bg-[#347EFF] text-white" : "bg-white text-gray-700 hover:bg-gray-100" }`}>{e}</button>
-            ))}
-          </div>
+        <div className="flex flex-wrap gap-2">
+          {Array(dataTotalPage).fill(0).map((_, i) => i + 1).map((e) => {
+              return (
+                <button key={e} onClick={() => setDataPage(e)} className={`px-4 py-2 border rounded-lg ${dataPage === e? "bg-black text-white border-black": "border-gray-300 hover:bg-gray-100"}`}>{e}</button>)})}
         </div>
       </div>
-    </main>
+    </div>
   )
 }
 
-export default Products;
+export default Products
