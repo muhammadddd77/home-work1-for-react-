@@ -1,113 +1,118 @@
-
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import type { RootState, AppDispatch } from "./components/app/store";
-import { getUsers, deleteUser, setSearch, editUser, addUser } from "./components/features/users/usersSlice";
+import type { Todo } from "./types/todo";
+import { getTodos, deleteTodos, addTodos, editTodos } from "./components/features/todos/todosSlice";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
 
 function App() {
   const dispatch = useDispatch<AppDispatch>();
-  const { data, isLoading, isDeleting, searchInp } = useSelector((state: RootState) => state.users);
-
-
-  const [open, setOpen] = useState(false);
-  const [editId, setEditId] = useState<number | null>(null);
-  const [name, setName] = useState("");
-  const [age, setAge] = useState(0);
+  const { data, isLoading } = useSelector((state: RootState) => state.todos);
 
   const [addOpen, setAddOpen] = useState(false);
   const [addName, setAddName] = useState("");
-  const [addAge, setAddAge] = useState(0);
+  const [addDescription, setAddDescription] = useState("");
+  const [addImage, setAddImage] = useState<File | null>(null);
+  const [preview, setPreview] = useState("");
+
+  const [editOpen, setEditOpen] = useState(false);
+  const [selectedTodo, setSelectedTodo] = useState<Todo | null>(null);
+  const [editName, setEditName] = useState("");
+  const [editDescription, setEditDescription] = useState("");
 
   useEffect(() => {
-    dispatch(getUsers());
+    dispatch(getTodos());
   }, [dispatch]);
-
-  const filteredUsers = data.filter((user) => user.name.toLowerCase().includes(searchInp.trim().toLowerCase()));
 
   return (
     <div className="min-h-screen bg-gray-100 p-6">
-      <div className="mx-auto max-w-4xl">
-        <h1 className="mb-6 text-3xl font-bold">Users</h1>
+      <div className="mx-auto max-w-3xl">
+        <h1 className="mb-4 text-3xl font-bold">Todos</h1>
 
-        <Button onClick={() => { setAddName(""); setAddAge(0); setAddOpen(true); }} className="mb-3 bg-blue-600 text-white hover:bg-blue-700">Add User</Button>
+        <Button onClick={() => { setAddName(""); setAddDescription(""); setAddImage(null); setPreview(""); setAddOpen(true); }} className="mb-5">Add Todo</Button>
 
-        <Input placeholder="Search users..." value={searchInp} onChange={(e) => dispatch(setSearch(e.target.value))} className="mb-6 bg-white" />
-
-        <Dialog open={open} onOpenChange={setOpen}>
-          <DialogContent>
-            <DialogHeader>
-              <DialogTitle>Edit User</DialogTitle>
-            </DialogHeader>
-        
-            <Input placeholder="Name" value={name} onChange={(e) => setName(e.target.value)} />
-        
-            <Input type="number" placeholder="Age" value={age} onChange={(e) => setAge(Number(e.target.value))} />
-        
-            <DialogFooter>
-              <Button variant="outline" onClick={() => setOpen(false)}>Cancel</Button>
-        
-              <Button onClick={() => {
-                if (editId !== null) {
-                  dispatch(editUser({ id: editId, name: name, age: age }));
-                  setOpen(false);
-                }
-              }}>
-                Save
-              </Button>
-            </DialogFooter>
-          </DialogContent>
-        </Dialog>
-
-        
         <Dialog open={addOpen} onOpenChange={setAddOpen}>
           <DialogContent className="sm:max-w-sm">
             <DialogHeader>
-              <DialogTitle>Add User</DialogTitle>
+              <DialogTitle>Add Todo</DialogTitle>
             </DialogHeader>
-        
-            <div className="my-4 space-y-3">
+
+            <div className="space-y-3">
               <Input placeholder="Name" value={addName} onChange={(e) => setAddName(e.target.value)} />
-              <Input type="number" placeholder="Age" value={addAge} onChange={(e) => setAddAge(Number(e.target.value))} />
+              <Input placeholder="Description" value={addDescription} onChange={(e) => setAddDescription(e.target.value)} />
+              <Input type="file" accept="image/png,image/jpeg,image/webp,image/gif" onChange={(e) => { const file = e.target.files?.[0]; if (file) { setAddImage(file); setPreview(URL.createObjectURL(file)); } }} />
+
+              {preview && <img src={preview} alt="Preview" className="h-32 w-full rounded-lg object-cover" />}
             </div>
-        
+
             <DialogFooter>
               <Button variant="outline" onClick={() => setAddOpen(false)}>Cancel</Button>
-              <Button onClick={() => { dispatch(addUser({ name: addName, age: addAge })); setAddOpen(false); setAddName(""); setAddAge(0); }}>Add</Button>
+              <Button disabled={!addName.trim() || !addDescription.trim() || !addImage} onClick={() => {
+                if (addImage) {
+                  dispatch(addTodos({ name: addName, description: addDescription, image: addImage }));
+                  setAddOpen(false);
+                  setAddName("");
+                  setAddDescription("");
+                  setAddImage(null);
+                  setPreview("");
+                }
+              }}>Add</Button>
             </DialogFooter>
           </DialogContent>
         </Dialog>
 
+        <Dialog open={editOpen} onOpenChange={setEditOpen}>
+          <DialogContent className="sm:max-w-sm">
+            <DialogHeader>
+              <DialogTitle>Edit Todo</DialogTitle>
+            </DialogHeader>
+
+            <div className="space-y-3">
+              <Input placeholder="Name" value={editName} onChange={(e) => setEditName(e.target.value)} />
+              <Input placeholder="Description" value={editDescription} onChange={(e) => setEditDescription(e.target.value)} />
+            </div>
+
+            <DialogFooter>
+              <Button variant="outline" onClick={() => setEditOpen(false)}>Cancel</Button>
+              <Button onClick={() => {
+                if (selectedTodo) {
+                  dispatch(editTodos({ ...selectedTodo, name: editName, description: editDescription }));
+                  setEditOpen(false);
+                  setSelectedTodo(null);
+                }
+              }}>Save</Button>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
 
         {isLoading ? (
           <h2 className="text-center text-xl">Loading...</h2>
         ) : (
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            {filteredUsers.map((user) => (
-              <div key={user.id} className="rounded-xl border bg-white p-5 shadow-sm">
-                <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-blue-100 text-xl font-bold text-blue-600">
-                  {user.name.charAt(0).toUpperCase()}
-                </div>
+            {data.map((todo) => (
+              <div key={todo.id} className="rounded-xl border bg-white p-5 shadow-sm">
+                <h2 className="text-xl font-bold">{todo.name}</h2>
 
-                <h2 className="text-lg font-semibold">{user.name}</h2>
-                <p className="mt-1 text-gray-500">Age: {user.age}</p>
+                {todo.images?.map((image) => (
+                  <img key={image.id} src={image.url} alt={todo.name} className="mt-3 h-40 w-full rounded-lg object-cover" />
+                ))}
+
+                <p className="mt-2 text-gray-500">{todo.description}</p>
+                <p className="mt-3 text-sm font-medium">{todo.isCompleted ? "Completed" : "Not completed"}</p>
 
                 <div className="mt-4 flex gap-2">
-                  <Button onClick={() => { setEditId(user.id); setName(user.name); setAge(user.age); setOpen(true); }} disabled={isDeleting} variant="outline">Edit</Button>
-                  <Button onClick={() => dispatch(deleteUser(user.id))} disabled={isDeleting} variant="destructive" className="flex-1">
-                    {isDeleting ? "Deleting..." : "Delete"}
-                  </Button>
+                  <Button variant="outline" onClick={() => { setSelectedTodo(todo); setEditName(todo.name); setEditDescription(todo.description); setEditOpen(true); }}>Edit</Button>
+                  <Button onClick={() => dispatch(deleteTodos(todo.id))} variant="destructive">Delete</Button>
                 </div>
               </div>
             ))}
           </div>
         )}
-        {!isLoading && filteredUsers.length === 0 && <p className="mt-6 text-center text-gray-500">Users not found</p>}
       </div>
     </div>
-  )
+  );
 }
 
 export default App
