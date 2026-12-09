@@ -30,4 +30,7 @@ export interface NewTodo {
   name: string;
   description: string;
   image: File;
+  userId: number;
+  priority: "low" | "medium" | "high";
+  dueDate?: string;
 }
