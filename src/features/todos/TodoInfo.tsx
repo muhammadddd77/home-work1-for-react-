@@ -2,13 +2,12 @@ import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import type { RootState, AppDispatch } from "../../app/store";
-import { getTodoById } from "./api/todosApi";
+import { getTodoById } from "./todosApi";
 
 function TodoInfo() {
   const { id } = useParams();
   const navigate = useNavigate();
   const dispatch = useDispatch<AppDispatch>();
-
   const { todoInfo } = useSelector((state: RootState) => state.todos);
   const [loading, setLoading] = useState(true);
 
@@ -32,11 +31,9 @@ function TodoInfo() {
         ) : (
           <div className="rounded-xl border bg-white p-6 shadow-sm">
             <h1 className="mb-4 text-2xl font-bold">{todoInfo.name}</h1>
-
             {todoInfo.images?.map((image) => (
               <img key={image.id} src={image.url} alt={todoInfo.name} className="mb-4 h-64 w-full rounded-lg object-cover" />
             ))}
-
             <p className="mb-4 text-gray-600">{todoInfo.description}</p>
             <p className="mb-3 font-medium">Status: {todoInfo.isCompleted ? "Completed" : "Not completed"}</p>
             <p className="mb-3">Priority: {todoInfo.priority}</p>

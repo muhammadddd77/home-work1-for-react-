@@ -1,17 +1,18 @@
 import { useState } from "react";
 import { useDispatch } from "react-redux";
-import type { AppDispatch } from "../../../app/store";
-import type { User } from "../../../../types/user";
+import type { AppDispatch } from "../../app/store";
+import type { Todo } from "../../types/todo";
+import type { User } from "../../types/user";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog"
-import { addTodos } from "../api/todosApi";
+import { addTodos, editTodos } from "./todosApi";
 
 interface AddTodoDialogProps {
   users: User[];
 }
 
-function AddTodoDialog({ users }: AddTodoDialogProps) {
+export function AddTodoDialog({ users }: AddTodoDialogProps) {
   const dispatch = useDispatch<AppDispatch>();
   const [open, setOpen] = useState(false);
   const [name, setName] = useState("");
@@ -32,11 +33,6 @@ function AddTodoDialog({ users }: AddTodoDialogProps) {
     setDueDate("");
   }
 
-  function openDialog() {
-    clearForm();
-    setOpen(true);
-  }
-
   function addTodo() {
     if (image && selectedUserId) {
       dispatch(addTodos({ name, description, image, userId: Number(selectedUserId), priority, dueDate }));
@@ -47,7 +43,7 @@ function AddTodoDialog({ users }: AddTodoDialogProps) {
 
   return (
     <>
-      <Button onClick={openDialog} className="mb-5">Add Todo</Button>
+      <Button onClick={() => { clearForm(); setOpen(true); }} className="mb-5">Add Todo</Button>
 
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="sm:max-w-sm">
@@ -58,22 +54,18 @@ function AddTodoDialog({ users }: AddTodoDialogProps) {
           <div className="space-y-3">
             <Input placeholder="Name" value={name} onChange={(e) => setName(e.target.value)} />
             <Input placeholder="Description" value={description} onChange={(e) => setDescription(e.target.value)} />
-
             <select value={selectedUserId} onChange={(e) => setSelectedUserId(e.target.value)} className="w-full rounded-md border p-2">
               <option value="">Select User</option>
               {users.map((user) => (
                 <option key={user.id} value={user.id}>{user.name}</option>
               ))}
             </select>
-
             <select value={priority} onChange={(e) => setPriority(e.target.value as "low" | "medium" | "high")} className="w-full rounded-md border p-2">
               <option value="low">Low priority</option>
               <option value="medium">Medium priority</option>
               <option value="high">High priority</option>
             </select>
-
             <Input type="date" value={dueDate} onChange={(e) => setDueDate(e.target.value)} />
-
             <Input type="file" accept="image/png,image/jpeg,image/webp,image/gif" onChange={(e) => { const file = e.target.files?.[0]; if (file) { setImage(file); setPreview(URL.createObjectURL(file)); } }} />
             {preview && <img src={preview} alt="Preview" className="h-32 w-full rounded-lg object-cover" />}
           </div>
@@ -88,4 +80,46 @@ function AddTodoDialog({ users }: AddTodoDialogProps) {
   )
 }
 
-export default AddTodoDialog
+interface EditTodoDialogProps {
+  todo: Todo;
+  closeDialog: () => void;
+}
+
+export function EditTodoDialog({ todo, closeDialog }: EditTodoDialogProps) {
+  const dispatch = useDispatch<AppDispatch>();
+  const [name, setName] = useState(todo.name);
+  const [description, setDescription] = useState(todo.description);
+  const [priority, setPriority] = useState(todo.priority);
+  const [dueDate, setDueDate] = useState(todo.dueDate || "");
+
+  function editTodo() {
+    dispatch(editTodos({ ...todo, name, description, priority, dueDate: dueDate || null }));
+    closeDialog();
+  }
+
+  return (
+    <Dialog open={true} onOpenChange={(open) => { if (!open) closeDialog(); }}>
+      <DialogContent className="sm:max-w-sm">
+        <DialogHeader>
+          <DialogTitle>Edit Todo</DialogTitle>
+        </DialogHeader>
+
+        <div className="space-y-3">
+          <Input placeholder="Name" value={name} onChange={(e) => setName(e.target.value)} />
+          <Input placeholder="Description" value={description} onChange={(e) => setDescription(e.target.value)} />
+          <select value={priority} onChange={(e) => setPriority(e.target.value as "low" | "medium" | "high")} className="w-full rounded-md border p-2">
+            <option value="low">Low priority</option>
+            <option value="medium">Medium priority</option>
+            <option value="high">High priority</option>
+          </select>
+          <Input type="date" value={dueDate} onChange={(e) => setDueDate(e.target.value)} />
+        </div>
+
+        <DialogFooter>
+          <Button variant="outline" onClick={closeDialog}>Cancel</Button>
+          <Button onClick={editTodo}>Save</Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  )
+}

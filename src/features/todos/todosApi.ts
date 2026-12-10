@@ -1,9 +1,9 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
-import type { Todo, NewTodo, TodosResponse } from "../../../../types/todo";
-import type { User } from "../../../../types/user";
+import type { Todo, NewTodo, TodosResponse } from "../../types/todo";
+import type { User } from "../../types/user";
 import axios from "axios";
 
-export const api = "https://to-dos-api.softclub.tj/api/todos";
+const api = "https://to-dos-api.softclub.tj/api/todos";
 
 export const getTodos = createAsyncThunk("todos/getTodos", async () => {
   try {
@@ -34,15 +34,6 @@ export const getTodoById = createAsyncThunk("todos/getTodoById", async (id: numb
 });
 
 export const deleteTodos = createAsyncThunk("todos/deleteTodos", async (id: number, { dispatch }) => {
-  try {
-    await axios.delete(api + "/" + id);
-    dispatch(getTodos());
-  } catch (error) {
-    console.error(error);
-  }
-});
-
-export const deleteByIdTodos = createAsyncThunk("todos/deleteByIdTodos", async (id: number, { dispatch }) => {
   try {
     await axios.delete(api + "/" + id);
     dispatch(getTodos());

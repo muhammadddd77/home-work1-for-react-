@@ -1,15 +1,13 @@
 import { createSlice } from "@reduxjs/toolkit";
-import type { Todo } from "../../../types/todo";
-import type { User } from "../../../types/user";
-import { getTodoById, getTodos, getUsers } from "./api/todosApi";
+import type { Todo } from "../../types/todo";
+import type { User } from "../../types/user";
+import { getTodoById, getTodos, getUsers } from "./todosApi";
 
 interface TodosState {
   data: Todo[];
   users: User[];
   todoInfo: Todo | null;
   isLoading: boolean;
-  isDeleting: boolean;
-  searchInp: string;
 }
 
 const initialState: TodosState = {
@@ -17,14 +15,11 @@ const initialState: TodosState = {
   users: [],
   todoInfo: null,
   isLoading: false,
-  isDeleting: false,
-  searchInp: "",
 };
 
 export const todosSlice = createSlice({
   name: "todos",
   initialState,
-
   reducers: {},
 
   extraReducers: (builder) => {
@@ -32,30 +27,25 @@ export const todosSlice = createSlice({
       .addCase(getTodos.pending, (state) => {
         state.isLoading = true;
       })
-
       .addCase(getTodos.fulfilled, (state, action) => {
         state.isLoading = false;
         if (action.payload) {
           state.data = action.payload.data;
         }
       })
-
       .addCase(getTodos.rejected, (state) => {
         state.isLoading = false;
       })
-
       .addCase(getUsers.fulfilled, (state, action) => {
         if (action.payload) {
           state.users = action.payload;
         }
       })
-
       .addCase(getTodoById.fulfilled, (state, action) => {
         if (action.payload) {
           state.todoInfo = action.payload;
         }
       })
-
       .addCase(getTodoById.pending, (state) => {
         state.todoInfo = null;
       });
