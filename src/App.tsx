@@ -1,14 +1,20 @@
-import { Routes, Route } from "react-router-dom";
-import Todos from "./features/todos/Todos";
-import TodoInfo from "./features/todos/TodoInfo";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import Home from "./components/features/home/Home";
+import People from "./components/features/local/People";
+import Todos from "./components/features/todoSwagger/Todos";
+import TodoInfo from "./components/features/todoSwagger/TodoInfo";
 
 function App() {
   return (
-    <Routes>
-      <Route path="/" element={<Todos />} />
-      <Route path="/todos/:id" element={<TodoInfo />} />
-    </Routes>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/local" element={<People />} />
+        <Route path="/todos" element={<Todos />} />
+        <Route path="/todos/:id" element={<TodoInfo />} />
+      </Routes>
+    </BrowserRouter>
   );
 }
 
-export default App
+export default App;
