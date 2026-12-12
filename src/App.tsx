@@ -1,72 +1,135 @@
-import { useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
-import { useAtom } from "jotai";
+import { useEffect, useState } from "react";
+import type { User } from "./types/user";
+import { useUserStore } from "./stores/zustand/userStore";
+import { useAtomValue, useSetAtom } from "jotai";
+import { usersAtom, getUsersAtom, addUserAtom, editUserAtom, deleteUserAtom,} from "./stores/jotai/userAtoms";
+import { useAppDispatch, useAppSelector } from "./stores/redux/hooks";
+import { getUsers as getReduxUsers, addUser as addReduxUser, editUser as editReduxUser, deleteUser as deleteReduxUser,} from "./stores/redux/userSlice";
+import UserFormDialog from "./components/users/UserFormDialog";
 import { Button } from "@/components/ui/button";
-import UserBoard from "./components/UserBoard";
-import AddUserDialog from "./components/addUserDialog";
-import { addUser, editUser, deleteUser } from "./redux/userSlice";
-import type { RootState, AppDispatch } from "./redux/store";
-import { useUserStore } from "./zustand/userStore";
-import { usersAtom } from "./jotai/userAtoms"
-import type { User, UserForm } from "./types/user"
+import { Input } from "@/components/ui/input";
 
 function App() {
+  const zustandUsers = useUserStore((state) => state.users);
+  const zustandGetUsers = useUserStore((state) => state.getUsers);
+  const zustandAddUser = useUserStore((state) => state.addUser);
+  const zustandEditUser = useUserStore((state) => state.editUser);
+  const zustandDeleteUser = useUserStore((state) => state.deleteUser);
+
+  const jotaiUsers = useAtomValue(usersAtom);
+  const getJotaiUsers = useSetAtom(getUsersAtom);
+  const addJotaiUser = useSetAtom(addUserAtom);
+  const editJotaiUser = useSetAtom(editUserAtom);
+  const deleteJotaiUser = useSetAtom(deleteUserAtom);
+
+  const dispatch = useAppDispatch();
+  const reduxUsers = useAppSelector((state) => state.users.users);
+
   const [open, setOpen] = useState(false);
+  const [selectedUser, setSelectedUser] = useState<User | null>(null);
+  const [search, setSearch] = useState("");
 
-  const reduxData = useSelector((state: RootState) => state.users.data)
+  useEffect(() => {
+    zustandGetUsers();
+    getJotaiUsers();
+    dispatch(getReduxUsers());
+  }, [zustandGetUsers, getJotaiUsers, dispatch]);
 
-  const dispatch = useDispatch<AppDispatch>()
+const handleAdd = (user: User) => {
+  zustandAddUser(user);
+  addJotaiUser(user);
+  dispatch(addReduxUser(user));
+};
 
-  const zustandAdd = useUserStore((state) => state.addUser);
-  const zustandEdit = useUserStore((state) => state.editUser);
-  const zustandDelete = useUserStore((state) => state.deleteUser);
+  const handleEdit = (user: User) => {
+    const id = user.id;
+    zustandEditUser(id, user);
+    editJotaiUser({ id, user });
+    dispatch(editReduxUser({ id, user }));
+  };
 
-  const [, setJotaiData] = useAtom(usersAtom);
+  const handleDelete = (id: number) => {
+    zustandDeleteUser(id)
+    deleteJotaiUser(id)
+    dispatch(deleteReduxUser(id));
+  };
 
-  function handleAdd(user: UserForm) {
-    const newUser: User = {
-      id: Date.now(),
-      ...user,
-    };
-
-    dispatch(addUser(newUser));
-    zustandAdd(newUser);
-    setJotaiData((state) => [...state, newUser])
-
-    setOpen(false)
+  const handleSave = (user: User) => {
+    if (selectedUser) {
+      handleEdit(user)
+    } else {
+      handleAdd(user)
+    }
+    setSelectedUser(null)
   }
 
-  function handleEdit(id: number, user: UserForm) {
-    dispatch(editUser({ id, user }));
-    zustandEdit(id, user);
-
-    setJotaiData((state) =>
-      state.map((e) => (e.id === id ? { ...e, ...user } : e))
-    );
+  const openAdd = () => {
+    setSelectedUser(null);
+    setOpen(true);
   }
 
-  function handleDelete(id: number) {
-    dispatch(deleteUser(id));
-    zustandDelete(id);
+  const openEdit = (user: User) => {
+    setSelectedUser(user);
+    setOpen(true);
+  };
 
-    setJotaiData((state) =>
-      state.filter((e) => e.id !== id)
-    );
-  }
+  const filteredUsers = zustandUsers.filter((user) =>
+    user.name.toLowerCase().includes(search.toLowerCase()))
 
   return (
     <div className="min-h-screen bg-gray-100 p-6">
-      <h1 className="mb-6 text-3xl font-bold">
-        State Management CRUD
-      </h1>
+      <div className="mx-auto max-w-5xl">
+        <div className="mb-6 flex items-center justify-between">
+          <h1 className="text-3xl font-bold">Local CRUD</h1>
+          <Button onClick={openAdd}>+ Add User</Button>
+        </div>
 
-      <Button className="mb-6 w-full" onClick={() => setOpen(true)}>
-        Add User
-      </Button>
+        <div className="mb-5 grid grid-cols-3 gap-3">
+          <div className="rounded-xl bg-white p-4 shadow-sm">
+            <p className="text-gray-500">Zustand</p>
+            <h2 className="text-2xl font-bold">{zustandUsers.length}</h2>
+          </div>
 
-      <AddUserDialog open={open} onOpenChange={setOpen} onAdd={handleAdd}/>
+          <div className="rounded-xl bg-white p-4 shadow-sm">
+            <p className="text-gray-500">Jotai</p>
+            <h2 className="text-2xl font-bold">{jotaiUsers.length}</h2>
+          </div>
 
-      <UserBoard title="Redux + Zustand + Jotai" data={reduxData} onEdit={handleEdit} onDelete={handleDelete}/>
+          <div className="rounded-xl bg-white p-4 shadow-sm">
+            <p className="text-gray-500">Redux</p>
+            <h2 className="text-2xl font-bold">{reduxUsers.length}</h2>
+          </div>
+        </div>
+
+        <Input placeholder="Search users..." value={search} onChange={(e) => setSearch(e.target.value)} className="mb-5 bg-white"/>
+
+        <div className="space-y-3">
+          {filteredUsers.map((user) => (
+            <div key={user.id} className="flex items-center justify-between rounded-xl bg-white p-4 shadow-sm">
+              <div>
+                <h3 className="font-semibold">
+                  {user.name} {user.surname}
+                </h3>
+                <p className="text-sm text-gray-500">
+                  {user.city} · {user.age} · {user.job}
+                </p>
+              </div>
+
+              <div className="flex gap-2">
+                <Button variant="outline" onClick={() => openEdit(user)}>
+                  Edit
+                </Button>
+                <Button variant="destructive" onClick={() => handleDelete(user.id)}>
+                  Delete
+                </Button>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+    
+      {open && (<UserFormDialog open={open} onOpenChange={setOpen} onSubmit={handleSave} initialData={selectedUser} />)}
     </div>
   );
 }

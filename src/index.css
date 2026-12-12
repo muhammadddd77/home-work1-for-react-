@@ -129,3 +129,15 @@
     @apply font-sans;
     }
 }
+
+body { min-width: 320px; }
+.page { max-width: 1200px; margin: 0 auto; padding: 56px 24px; }
+.page header { max-width: 720px; margin-bottom: 36px; }
+.page h1 { margin: 6px 0 12px; font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 700; letter-spacing: -0.06em; }
+.page header p:not(.eyebrow) { color: var(--muted-foreground); font-size: 1.05rem; }
+.eyebrow { color: #2563eb; font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.manager-card { width: min(100%, 480px); border: 1px solid var(--border); border-radius: 16px; background: var(--card); padding: 20px; box-shadow: 0 8px 30px rgb(15 23 42 / .05); }
+.manager-card h2 { margin: 0 0 18px; font-size: 1.25rem; font-weight: 650; }
+.people-list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.people-list li { display: grid; gap: 3px; border-radius: 10px; background: var(--secondary); padding: 12px; font-size: .88rem; }
+.people-list span { color: var(--muted-foreground); }
