@@ -1,11 +1,23 @@
 export type User = {
   id: number;
   name: string;
-  surname: string;
-  address: string;
-  city: string;
   age: number;
-  lang: string;
-  job: string;
-  gender: string;
+  birthYear?: number;
+  status: boolean;
+  createdAt: string;
+};
+
+export type UserInput = {
+  name: string;
+  age: number;
+  birthYear: number;
+  status: boolean;
+};
+
+export type UsersResponse = {
+  data: User[];
+  page: number;
+  pageSize: number;
+  totalCount: number;
+  totalPages: number;
 };
