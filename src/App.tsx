@@ -1,14 +1,26 @@
-import { Routes, Route } from "react-router-dom";
-import Home from "@/pages/Home";
-import TodoInfo from "@/pages/TodoInfo";
+import { useState } from "react";
+import { Link, Route, Routes } from "react-router";
+import PaginationTodos from "./components/PaginationTodos";
+import InfiniteTodos from "./components/InfiniteTodos";
+import TodoForm from "./components/TodoForm";
 
-function App() {
+export default function App() {
+  const [open, setOpen] = useState(false);
+
   return (
-    <Routes>
-      <Route path="/" element={<Home />} />
-      <Route path="/todo/:id" element={<TodoInfo />} />
-    </Routes>
+    <div className="mx-auto max-w-4xl p-4">
+      <div className="mb-4 flex items-center gap-4">
+        <Link to="/">Страницы</Link>
+        <Link to="/scroll">Скролл</Link>
+        <button onClick={() => setOpen(true)}>Добавить</button>
+      </div>
+
+      <Routes>
+        <Route path="/" element={<PaginationTodos />} />
+        <Route path="/scroll" element={<InfiniteTodos />} />
+      </Routes>
+
+      {open && <TodoForm onClose={() => setOpen(false)} />}
+    </div>
   );
 }
-
-export default App;
