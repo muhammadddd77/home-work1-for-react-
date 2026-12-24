@@ -1,0 +1,21 @@
+Grid clicked for me when I started thinking about columns first and items second.
+
+## Tracks
+
+The parent describes the columns.
+
+```css
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+```
+
+## Mobile first
+
+I write one column first, then add more for wide screens.
+
+- `grid` for the phone.
+- `md:grid-cols-2` for a tablet.
+- `lg:grid-cols-3` for a laptop.

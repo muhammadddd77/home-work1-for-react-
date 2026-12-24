@@ -1,0 +1,283 @@
+{
+  "projects": [
+    {
+      "id": "1",
+      "slug": "debt-tracker",
+      "title": "Debt Tracker",
+      "image": "/images/projects/debt-tracker.webp",
+      "description": "An app for tracking debts, contacts, folders and partial payments, with a dashboard, archive, dark theme and several languages.",
+      "features": "JWT auth  /  Dashboard  /  Partial payments",
+      "tags": [
+        "React",
+        "TypeScript",
+        "TanStack Query",
+        "React Hook Form",
+        "Zod",
+        "i18next"
+      ]
+    },
+    {
+      "id": "2",
+      "slug": "greenshop",
+      "title": "GreenShop",
+      "image": "/images/projects/greenshop.svg",
+      "description": "An online plant shop concept with a product catalog, filtering and a shopping cart.",
+      "features": "Catalog  /  Filters  /  Cart",
+      "tags": [
+        "React",
+        "Redux Toolkit",
+        "Axios",
+        "Tailwind CSS"
+      ]
+    },
+    {
+      "id": "3",
+      "slug": "todo-application",
+      "title": "Todo Application",
+      "image": "/images/projects/todo-application.svg",
+      "description": "A focused task manager: add, complete, filter and keep tasks between visits.",
+      "features": "Add & edit  /  Filters  /  Persistence",
+      "tags": [
+        "React",
+        "TypeScript",
+        "Tailwind CSS"
+      ]
+    },
+    {
+      "id": "4",
+      "slug": "student-management",
+      "title": "Student Management",
+      "image": "/images/projects/student-management.svg",
+      "description": "A dashboard for student records: list, search, add, edit and remove.",
+      "features": "CRUD  /  Search  /  Table view",
+      "tags": [
+        "React",
+        "TypeScript",
+        "Axios",
+        "REST API"
+      ]
+    },
+    {
+      "id": "5",
+      "slug": "shokir-cargo",
+      "title": "Shokir Cargo",
+      "image": "/images/projects/shokir-cargo.svg",
+      "description": "A website concept for a cargo service: services, shipment tracking and a request form.",
+      "features": "Services  /  Tracking  /  Request",
+      "tags": [
+        "Next.js",
+        "Tailwind CSS",
+        "REST API"
+      ]
+    },
+    {
+      "id": "6",
+      "slug": "instagram-clone",
+      "title": "Instagram Clone",
+      "image": "/images/projects/instagram-clone.svg",
+      "description": "A learning clone of a photo-sharing feed with profiles, posts and likes.",
+      "features": "Feed  /  Profiles  /  Likes",
+      "tags": [
+        "React",
+        "Redux Toolkit",
+        "REST API"
+      ]
+    }
+  ],
+  "posts": [
+    {
+      "id": "1",
+      "slug": "nextjs",
+      "category": "Next.js",
+      "title": "Five Next.js ideas behind this portfolio",
+      "excerpt": "MDX, dynamic routes, streaming, modal preview, SSG and ISR.",
+      "minutes": 4
+    },
+    {
+      "id": "2",
+      "slug": "react",
+      "category": "React",
+      "title": "What I learned about state while building a Todo app",
+      "excerpt": "Local state, lifted state, and the moment a store starts to make sense.",
+      "minutes": 3
+    },
+    {
+      "id": "3",
+      "slug": "typescript",
+      "category": "TypeScript",
+      "title": "TypeScript types that saved me from my own bugs",
+      "excerpt": "Unions, narrowing and why “any” hides problems.",
+      "minutes": 3
+    },
+    {
+      "id": "4",
+      "slug": "css",
+      "category": "CSS",
+      "title": "CSS Grid: the mental model that finally clicked",
+      "excerpt": "Columns first, items second.",
+      "minutes": 2
+    }
+  ],
+  "skills": [
+    {
+      "id": "1",
+      "name": "Frontend",
+      "items": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "TypeScript"
+      ]
+    },
+    {
+      "id": "2",
+      "name": "Frameworks",
+      "items": [
+        "React",
+        "Next.js"
+      ]
+    },
+    {
+      "id": "3",
+      "name": "Styling",
+      "items": [
+        "Tailwind CSS",
+        "Material UI",
+        "Ant Design",
+        "shadcn/ui",
+        "Base UI"
+      ]
+    },
+    {
+      "id": "4",
+      "name": "State Management",
+      "items": [
+        "Redux Toolkit",
+        "RTK Query",
+        "Zustand",
+        "Jotai"
+      ]
+    },
+    {
+      "id": "5",
+      "name": "Data Fetching",
+      "items": [
+        "Axios",
+        "REST API",
+        "TanStack Query"
+      ]
+    },
+    {
+      "id": "6",
+      "name": "Development Tools",
+      "items": [
+        "Git",
+        "GitHub",
+        "Figma",
+        "VS Code",
+        "Vite",
+        "Postman",
+        "Notion"
+      ]
+    },
+    {
+      "id": "7",
+      "name": "Forms",
+      "items": [
+        "React Hook Form",
+        "Formik",
+        "Zod"
+      ]
+    },
+    {
+      "id": "8",
+      "name": "Backend Basics",
+      "items": [
+        "JWT",
+        "PostgreSQL",
+        "Prisma"
+      ]
+    }
+  ],
+  "marquee": [
+    {
+      "id": "1",
+      "name": "React"
+    },
+    {
+      "id": "2",
+      "name": "TypeScript"
+    },
+    {
+      "id": "3",
+      "name": "Next.js"
+    },
+    {
+      "id": "4",
+      "name": "Tailwind CSS"
+    },
+    {
+      "id": "5",
+      "name": "Redux Toolkit"
+    },
+    {
+      "id": "6",
+      "name": "JavaScript"
+    },
+    {
+      "id": "7",
+      "name": "REST API"
+    },
+    {
+      "id": "8",
+      "name": "Figma"
+    },
+    {
+      "id": "9",
+      "name": "Git"
+    }
+  ],
+  "cards": [
+    {
+      "id": "1",
+      "number": "01",
+      "title": "Learning",
+      "text": "Right now I study Next.js: routing, streaming, modals and data fetching."
+    },
+    {
+      "id": "2",
+      "number": "02",
+      "title": "Building",
+      "text": "I practise on real projects: a debt tracker, a plant shop, a todo app."
+    },
+    {
+      "id": "3",
+      "number": "03",
+      "title": "Solving",
+      "text": "I like finding the reason behind a bug and fixing it step by step."
+    }
+  ],
+  "path": [
+    {
+      "id": "1",
+      "title": "HTML & CSS",
+      "text": "My first pages: layout, flex, grid and responsive design."
+    },
+    {
+      "id": "2",
+      "title": "JavaScript",
+      "text": "Logic, arrays, objects and working with data."
+    },
+    {
+      "id": "3",
+      "title": "React & TypeScript",
+      "text": "Components, forms, state management and requests to an API."
+    },
+    {
+      "id": "4",
+      "title": "Next.js",
+      "text": "Where I am now: App Router, MDX, streaming and caching."
+    }
+  ],
+  "messages": []
+}

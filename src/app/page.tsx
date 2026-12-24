@@ -1,9 +1,3 @@
-const Page = () => {
-  return (
-    <div>
-      <h1 className="text-3xl font-bold">Home</h1>
-    </div>
-  );
-};
+import Home from "./home/page";
 
-export default Page;
+export default Home;

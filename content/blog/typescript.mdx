@@ -1,0 +1,23 @@
+TypeScript shows many mistakes while I write code, before I open the browser.
+
+## Union types
+
+A union lists the only values that are allowed.
+
+```ts
+type Status = "loading" | "error" | "done";
+```
+
+## Narrowing
+
+After a check, TypeScript knows the exact type.
+
+```ts
+if (typeof value === "string") {
+  value.toUpperCase();
+}
+```
+
+## Why I avoid any
+
+`any` switches the checks off. The bug is still there, I just see it later.
