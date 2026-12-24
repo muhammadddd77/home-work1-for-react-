@@ -1,3 +1,7 @@
-import Home from "./home/page";
-
-export default Home;
+export default function Home() {
+  return (
+    <div>
+      Home
+    </div>
+  );
+}
