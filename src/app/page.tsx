@@ -9,7 +9,7 @@ async function Page() {
     <div className="p-6">
       <h1 className="text-3xl font-bold">Users</h1>
 
-      {data.map((e) => {
+      {data?.map((e) => {
         return (
           <div key={e.id} className="mt-4 rounded-lg border p-4">
             <h2 className="text-xl font-bold">{e.name}</h2>

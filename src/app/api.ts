@@ -9,7 +9,7 @@ export type User = {
   status: boolean;
 };
 
-export async function getData(): Promise<User[]> {
+export async function getData(): Promise<User[] | undefined> {
   try {
     const { data } = await axios.get(api);
     return data.data;
