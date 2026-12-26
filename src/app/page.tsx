@@ -1,25 +1,46 @@
-import { getData } from "./api";
+import { addData, deleteData, getData, User, updateData } from "./api";
 
-export const dynamic = "force-dynamic";
-
-async function Page() {
+const Page = async () => {
   const data = await getData();
 
   return (
     <div className="p-6">
-      <h1 className="text-3xl font-bold">Users</h1>
+      <form action={addData} className="flex gap-2">
+        <input type="text" name="name" placeholder="name" className="border p-2" />
+        <input type="text" name="age" placeholder="age" className="border p-2" />
+        <button type="submit" className="border px-4">
+          submit
+        </button>
+      </form>
 
-      {data?.map((e) => {
+      {data?.data?.map((e: User) => {
         return (
-          <div key={e.id} className="mt-4 rounded-lg border p-4">
-            <h2 className="text-xl font-bold">{e.name}</h2>
-            <p>Возраст: {e.age}</p>
-            <p>{e.status ? "Активный" : "Неактивный"}</p>
+          <div key={e.id} className="mt-4 border p-4">
+            <h1>{e.name}</h1>
+            <p>{e.age}</p>
+
+            <form action={updateData.bind(null, e.id)} className="flex gap-2">
+              <input type="text" name="name" defaultValue={e.name} className="border p-2" />
+              <input type="number" name="age" defaultValue={e.age} className="border p-2" />
+              <button type="submit" className="border px-4">
+                Edit
+              </button>
+            </form>
+
+            <button
+              onClick={async () => {
+                "use server";
+                await deleteData(e.id);
+              }}
+              className="mt-2 border px-4"
+            >
+              delete
+            </button>
           </div>
         );
       })}
     </div>
   );
-}
+};
 
 export default Page;
